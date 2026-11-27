@@ -120,7 +120,8 @@ def render_card(draw, index, tag, head, detail, left, top, width, height):
 
 
 def render():
-    assert len(STORIES) == 30
+    if len(STORIES) != 30:
+        raise ValueError("expected 30 stories, got %d" % len(STORIES))
     page = Image.new("RGB", (EDGE, EDGE), PAPER)
     draw = ImageDraw.Draw(page)
     draw.rectangle((0, 0, EDGE, TOP_BAR), fill=rgb(15, 23, 42))
